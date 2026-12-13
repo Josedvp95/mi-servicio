@@ -1,7 +1,7 @@
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from mi_servicio.application.service.sevices import BuscarTareaService, CrearTareaService, ListarTareasService, EliminarTareaService
+from mi_servicio.application.service.sevices import BuscarTareaService, CrearTareaService, ListarTareasService, EliminarTareaService, ModificarTareaService
 from mi_servicio.domain.exception.exception import TareaNoEncontrada
 from mi_servicio.infrastructure.input.rest.request.tarea_request import TareaRequest
 from mi_servicio.infrastructure.input.rest.response.tarea_response import TareaResponse
@@ -18,6 +18,8 @@ crear_tarea_service: CrearTareaService = CrearTareaService(tarea_repository)
 buscar_tarea_service: BuscarTareaService = BuscarTareaService(tarea_repository)
 listar_tareas_service: ListarTareasService = ListarTareasService(tarea_repository)
 eliminar_tarea_service: EliminarTareaService = EliminarTareaService(tarea_repository)
+modificar_tarea_service: ModificarTareaService = ModificarTareaService(tarea_repository)
+
 
 
 @app.exception_handler(TareaNoEncontrada)
@@ -47,6 +49,12 @@ def listar_tareas() -> list[TareaResponse]:
 @app.delete("/tareas/{id}", status_code=204)
 def eliminar_tarea(id: int) -> None:
     eliminar_tarea_service.eliminar_tarea(id)
+
+@app.put("/tareas/{id}")
+def modificar_tarea(id: int, tarea_request: TareaRequest) -> TareaResponse:
+    tarea_nueva: TareaNueva = TareaNueva(titulo=tarea_request.titulo, hecha=tarea_request.realizada)
+    tarea_modificada: TareaResult = modificar_tarea_service.modificar_tarea(id, tarea_nueva)
+    return TareaResponse.from_(tarea_modificada)
 
 
 
