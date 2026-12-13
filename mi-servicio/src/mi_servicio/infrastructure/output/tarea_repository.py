@@ -24,3 +24,4 @@ class TareaRepositoryEnMemoria(TareaRepository):
 
     def buscar_todas(self) -> list[Tarea]: 
         return list(self.db.values())
+
