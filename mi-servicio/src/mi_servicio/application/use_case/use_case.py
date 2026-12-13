@@ -14,6 +14,9 @@ class BuscarTareaUseCase(Protocol):
         pass
 
 class ListarTareasUseCase(ABC):
-    @abstractmethod
+    @abstractmethod 
     def listar_tareas(self) -> list[TareaResult]:
         pass
+
+class EliminarTareaUseCase(Protocol):
+    def eliminar_tarea(self, id: int) -> None: ...

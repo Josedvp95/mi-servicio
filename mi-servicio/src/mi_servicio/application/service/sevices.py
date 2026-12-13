@@ -1,6 +1,6 @@
 from mi_servicio.domain.repository.tarea_repository import TareaRepository
 from mi_servicio.domain.exception.exception import TareaNoEncontrada
-from mi_servicio.application.use_case.use_case import BuscarTareaUseCase, CrearTareaUseCase, ListarTareasUseCase
+from mi_servicio.application.use_case.use_case import BuscarTareaUseCase, CrearTareaUseCase, ListarTareasUseCase, EliminarTareaUseCase
 
 from mi_servicio.application.dto.command.tarea_command import TareaNueva
 from mi_servicio.application.dto.result.tarea_result import TareaResult
@@ -42,3 +42,15 @@ class ListarTareasService(ListarTareasUseCase):
     def listar_tareas(self) -> list[TareaResult]:
         tareas: list[Tarea] = self.tarea_repository.buscar_todas()
         return [TareaResult(titulo=tarea.titulo, hecha=tarea.hecha, id=tarea.id) for tarea in tareas]
+
+class EliminarTareaService(EliminarTareaUseCase):
+    tarea_repository: TareaRepository
+
+    def __init__(self, repository: TareaRepository):
+        self.tarea_repository = repository
+
+    def eliminar_tarea(self, id: int) -> None:
+        tarea: Tarea | None = self.tarea_repository.buscar_por_id(id)
+        if tarea is None:
+            raise TareaNoEncontrada(id)
+        self.tarea_repository.eliminar(tarea)
