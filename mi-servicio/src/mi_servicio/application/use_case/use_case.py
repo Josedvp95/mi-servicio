@@ -20,3 +20,6 @@ class ListarTareasUseCase(ABC):
 
 class EliminarTareaUseCase(Protocol):
     def eliminar_tarea(self, id: int) -> None: ...
+
+class ModificarTareaUseCase(Protocol):
+    def modificar_tarea(self, id: int, tarea_nueva: TareaNueva) -> TareaResult: ...
