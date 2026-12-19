@@ -1,7 +1,7 @@
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from mi_servicio.application.service.sevices import BuscarTareaService, CrearTareaService, ListarTareasService, EliminarTareaService, ModificarTareaService
+from mi_servicio.application.service.services import BuscarTareaService, CrearTareaService, ListarTareasService, EliminarTareaService, ModificarTareaService
 from mi_servicio.domain.exception.exception import TareaNoEncontrada
 from mi_servicio.infrastructure.input.rest.request.tarea_request import TareaRequest
 from mi_servicio.infrastructure.input.rest.response.tarea_response import TareaResponse
